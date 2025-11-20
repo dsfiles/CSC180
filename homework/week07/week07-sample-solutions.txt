@@ -1,0 +1,228 @@
+/*
+ * CSC180 Week07 Programming Assignment
+Exercise 6.2. page 72: Consider the following code:
+Note: You will have to press the Enter or Return key for each iteration of the loop.
+You will have to use Ctrl-C or close the window to stop the program.
+1. Why does it not stop when count reaches 1.0?
+   In C# and all other programming languages, floating representation of a number, say 1.0,
+   may not be exactly the same as the mathematical 1.0. Therefore, the usual way to compare 
+   two floating numbers is to check if they are close enough. If the difference between the two 
+   is small enought, we consider them "equal".
+2. How can you alter it to do so?
+   1) use decimal
+   2) change while (count != 1.0) to while (count-1.0 < 1e-10)
+ * solution #1
+ */
+
+using System;
+namespace CSC180Week07
+{
+    public class Program
+    {
+        static void Main(string[] args)
+        {
+            //https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types
+            decimal count = 0.0m;
+            while (count != 1.0m)
+            {
+                count = count + 0.1m;
+                Console.Write(count);
+                Console.ReadLine();
+            }
+        }
+    }
+}
+
+
+/*
+ * Exercise 6.2. page 72
+ * solution #2
+ */
+
+using System;
+
+namespace CSC180Week07
+{
+    public class Program
+    {
+        static void Main(string[] args)
+        {
+            double count = 0.0;
+            // original: while (count != 1.0)
+            while (Math.Abs(count - 1.0) > 1e-10)
+            {
+                count = count + 0.1;
+                Console.Write("{0:R}", count);
+                Console.ReadLine();
+            }
+        }
+    }
+}
+
+
+
+/*
+ * CSC180 Week07 Programming Assignment
+Exercise 6.3.Let's say you are given a number, a, and you want to find its square root.
+One way to do that is to start with a very rough guess about the answer, x0, and then
+improve the guess using the following formula:
+    x1 = (x0 + a = x0) = 2
+For example, if we want to nd the square root of 9, and we start with x0 = 6, then
+    x1 = (6 + 9 = 6) = 2 = 15 = 4 = 3:75, which is closer.
+We can repeat the procedure, using x1 to calculate x2, and so on. In this case, x2 = 3:075
+and x3 = 3:00091. So that is converging very quickly on the right answer(which is 3).
+
+Write a method called SquareRoot that takes a double as a parameter and that returns
+an approximation of the square root of the parameter, using this technique.You may not
+use Math.Sqrt.
+As your initial guess, you should use a=2. Your method should iterate until it gets two
+consecutive estimates that di
+er by less than 0.0001; in other words, until the absolute
+value of xn - xn-1 is less than 0.0001. You can use Math.Abs to calculate the absolute
+value
+*/
+
+using System;
+class Program
+{
+    public static void Main(string[] args)
+    {
+        Console.WriteLine(SquareRoot(3.0));
+        Console.WriteLine(Math.Sqrt(3.0));
+    }
+
+    public static double SquareRoot(double a)
+    {
+        double x1 = a/2, x2, diff;
+        do
+        {
+            x2 = (x1 + a / x1) / 2;
+            diff = Math.Abs(x2 - x1);
+            x1 = x2;
+        } while (diff > 1E-4);
+        return x1;
+    }
+}
+
+
+
+/*
+ * CSC180 Week07 Programming Assignment
+ * Exercise 7.4. (pages 81-82)
+ * Answer: 3. Generalization to check the balance of [ ] and { }
+ * Example #1
+ */
+
+using System;
+
+namespace CSC180Week07
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string s = "{[(3 + 7) * 2]/3.14}";
+            Console.WriteLine(Balance(s));
+        }
+
+        static int Balance(string s)
+        {
+            int len = s.Length;
+            int i = 0;
+            int count = 0;
+            while (i < len)
+            {
+                char c = s[i];
+                if (c == '(' || c == '[' || c == '{')
+                {
+                    count = count + 1;
+                }
+                else if (c == ')' || c == ']' || c == '}')
+                {
+                    count = count - 1;
+                }
+                i = i + 1;
+            }
+            return count;
+        }
+    }
+}
+
+
+
+/*
+ * CSC180 Week07 Programming Assignment
+ * Exercise 7.4. (pages 81-82)
+ * Answer: 3. Generalization to check the balance of [ ] and { }
+ * Example #2
+ */
+
+using System;
+
+namespace CSC180Week07
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string s = "{[(3 + 7) * 2]/3.14}";
+            Console.WriteLine(Balance(s, '[', ']'));
+        }
+
+        static int Balance(string s, char left, char right)
+        {
+            int len = s.Length;
+            int i = 0;
+            int count = 0;
+            while (i < len)
+            {
+                char c = s[i];
+                if (c == left)
+                    count++; 
+                if (c == right)
+                    count--;
+                i++;
+            }
+            return count;
+        }
+    }
+}
+
+
+
+/*
+ * CSC180 Week07 Programming Assignment
+ * Exercise 7.10. Check if a word is abecedarian that the letters 
+ * in the word appear in alphabetical order.
+ */
+
+using System;
+
+namespace CSC180Week07
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string[] arr = { "abdest", "acknow", "acorsy", "adempt", "adipsy", "agnosy",
+                             "best", "behint", "beknow", "bijoux", "biopsy", "cestuy", "chintz",
+                             "deflux", "dehors", "dehort", "deinos", "diluvy", "dimpsy", "apple" };
+            foreach (var item in arr)
+            {
+                Console.WriteLine("Is " + item + " abecedarian?\t" + IsAbecedarian(item));
+            }
+        }
+
+        static bool IsAbecedarian(string w)
+        {
+            for (int i = 0; i < w.Length - 1; i++)
+            {
+                if (w[i] > w[i + 1])
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+    }
+}
