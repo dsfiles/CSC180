@@ -1,0 +1,156 @@
+/*
+ Week11 Programming Assignment
+ #1 - Exercise 7.12 (textbook 85-86)
+ 1) The Captain Crunch decoder ring works by taking each letter in a string and adding
+   13 to it. For example, 'a' becomes 'n' and 'b' becomes 'o'. The letters \wrap around"
+   at the end, so 'z' becomes 'm'.
+   Write a method that takes a string and that returns a new string containing the
+   encoded version. You should assume that the string contains upper and lower case
+   letters, and spaces, but no other punctuation. Lower case letters should be trans-
+   formed into other lower case letters; upper into upper. You should not encode the
+   spaces.
+ 2) Generalize the Captain Crunch method so that instead of adding 13 to the letters, it
+   adds any given amount. Now you should be able to encode things by adding 13 and
+   decode them by adding -13. Test it.
+ */
+
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        string plainText = "#Abc yz";
+        Console.WriteLine(plainText + " (original text)");
+        string encodedText = CaptainCrunch(plainText, 13);
+        Console.WriteLine(encodedText + " (encoded text using 13)");
+        // a negatve number would decode the encoded text using a postive number of same amplitude
+        string decodedText = CaptainCrunch(encodedText, -13);
+        Console.WriteLine(decodedText + " (decoded text using -13)");
+    }
+
+    public static string CaptainCrunch(string str, int n)
+    {
+        string result = "";
+        int asciiCode, encoded;
+        for (int i = 0; i < str.Length; i++)
+        {
+            asciiCode = (int)str[i];
+            if (char.IsLetter(str[i]))
+            {
+                if (char.IsUpper(str[i]))
+                {
+                    // n%26 is in the range of [-25, +25] inclusively, thus n%26 + 26 is in the range of [0, +25] inclusively
+                    // asciiCode - (int)('A') gives the original letter's integer offset from letter 'A'
+                    // (asciiCode - (int)('A')  + (n%26 + 26) ) % 26 gives the encoded letter's integer offset from letter 'A'
+                    encoded = (asciiCode - (int)('A')  + (n%26 + 26) ) % 26 + (int)('A');
+                    result += (char)encoded;
+                }
+                else // must be lower case letter if not upper case
+                {
+                    encoded = (asciiCode - (int)('a') + (n % 26 + 26)) % 26 + (int)('a');
+                    result += (char)encoded;
+                }                
+            }
+            else
+            {  // str[i] is not a letter
+                result += str[i];
+            }
+        }
+        return result;
+    }
+}
+
+
+
+Questions and answers:
+1) Explain Method01 and insert necessary comments to the source code.
+	Generate "total" random integers in the range of [lowerRange, upperRange) and save then into a text file named "fileName"
+2) Explain Method02 and insert necessary comments to the source code.
+	This is selection sort algorithm.
+3) What does the following code segmentaccomplish?
+	Read in all the integers in a text file and save them in an array.
+	string[] lines = File.ReadAllLines(fileName);
+	int[] values = new int[lines.Length];
+	for (int i = 0; i < values.Length; i++)
+	{
+		values[i] = Convert.ToInt32(lines[i]);
+         }
+4) In what folder on your own computer is file "numbers.txt" located? 
+	The same folder as your executable file.
+*/
+
+
+/*
+ * CSC180 Week 11 Programming Assignment - Problem #2
+/* useful links:
+ * https://docs.microsoft.com/en-us/dotnet/standard/io/how-to-write-text-to-a-file
+ * https://dotnetcoretutorials.com/2020/05/10/basic-sorting-algorithms-in-c/
+ * https://medium.com/engineering-hub/https-medium-com-engineering-hub-sorting-algorithms-in-csharp-and-java-4615f6f87696
+ */
+
+using System;
+using System.IO;
+using System.Diagnostics;
+
+namespace CSC180Week11
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string fileName = "numbers.txt";
+            Stopwatch stopwatch = new Stopwatch();
+            Method01(fileName, 1000, 1, 1001);
+            string[] lines = File.ReadAllLines(fileName);
+            int[] values = new int[lines.Length];
+            for (int i = 0; i < values.Length; i++)
+            {
+                values[i] = Convert.ToInt32(lines[i]);
+            }
+            stopwatch.Start();
+            Console.WriteLine("starting ... ");
+            Method02(values);
+            Console.WriteLine("done! ... ");
+            stopwatch.Stop();
+            Console.WriteLine("time measured: {0} ms", stopwatch.ElapsedMilliseconds);
+            foreach (int value in values)
+                Console.Write(value + " ");
+            Console.WriteLine();
+        }
+
+        static void Method01(string fileName, int total, int lowerRange, int upperRange)
+        {
+            using (var writer = new StreamWriter(fileName))
+            {
+                Random r = new Random();
+                int number = 0;
+                {
+                    for (int i = 1; i < total; i++)
+                    {
+                        number = r.Next(lowerRange, upperRange);
+                        writer.WriteLine(number);
+                    }
+                }
+            }
+        }
+
+        static void Method02(int[] arr)
+        {
+            for (int start = 0; start < arr.Length - 1; start++)
+            {
+                int posMin = start;
+                for (int i = start + 1; i < arr.Length; i++)
+                {
+                    if (arr[i] < arr[posMin])
+                    {
+                        posMin = i;
+                    }
+                }
+                int tmp = arr[start];
+                arr[start] = arr[posMin];
+                arr[posMin] = tmp;
+            }
+        }
+    }
+}

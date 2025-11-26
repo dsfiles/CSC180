@@ -1,41 +1,70 @@
-﻿/*
- * CSC180 Week09 Programming Assignment
- * #1 - Exercise 7.5. The point of this exercise is to explore types and fill in some of 
- * the details that aren't covered in the chapter.
- */
+﻿using System;
 
-using System;
-
-namespace CSC180Week09
+namespace Test1
 {
-    class Program
+    internal class Program
     {
         static void Main(string[] args)
         {
-            bool b = true;
-            char c = 'c';
-            int i = 3;
-            string s = "Hi";
-            //Console.WriteLine(b + b);
-            //Console.WriteLine(b + c);
-            //Console.WriteLine(b + i);
-            Console.WriteLine($"boolean + string = {b + s} (data type: {(b + s).GetType()})");
+            Test.Run();
+        }
+    }
+    class Test
+    {
+        public static void Run()
+        {
+            string[,] table = new string[5, 5];
+            string[] types = { "", "bool", "char", "int", "string" };
 
-            //Console.WriteLine(c + b);
-            Console.WriteLine($"char + char = {c + c} (data type: {(c + c).GetType()})");
-            Console.WriteLine($"char + int = {c + i} (data type: {(c + i).GetType()})");
-            Console.WriteLine($"char + string = {c + s} (data type: {(c + s).GetType()})");
+            // Fill header row and column
+            for (int i = 1; i < 5; i++)
+            {
+                table[0, i] = types[i];
+                table[i, 0] = types[i];
+            }
 
-            //Console.WriteLine(i + b);
-            Console.WriteLine($"int + char = {i + c} (data type: {(i + c).GetType()})");
-            Console.WriteLine($"int + int = {i + i} (data type: {(i + i).GetType()})");
-            Console.WriteLine($"int + string = {i + s} (data type: {(i + s).GetType()})");
+            // Fill table cells
+            table[1, 1] = "Illegal";
+            table[1, 2] = "Illegal";
+            table[1, 3] = "Illegal";
+            table[1, 4] = "Concat (string)";
 
-            Console.WriteLine($"string + boolean = {s + b} (data type: {(s + b).GetType()})");
-            Console.WriteLine($"string + char = {s + c} (data type: {(s + c).GetType()})");
-            Console.WriteLine($"string + int = {s + i} (data type: {(s + i).GetType()})");
-            Console.WriteLine($"string + string = {s + s} (data type: {(s + s).GetType()})");
+            table[2, 1] = "Illegal";
+            table[2, 2] = "Add (int)";
+            table[2, 3] = "Add (int)";
+            table[2, 4] = "Concat (string)";
+
+            table[3, 1] = "Illegal";
+            table[3, 2] = "Add (int)";
+            table[3, 3] = "Add (int)";
+            table[3, 4] = "Concat (string)";
+
+            table[4, 1] = "Concat (string)";
+            table[4, 2] = "Concat (string)";
+            table[4, 3] = "Concat (string)";
+            table[4, 4] = "Concat (string)";
+
+            // Print the table
+            Console.WriteLine("Result of a + b (operation and result type):\n");
+            for (int i = 0; i < 5; i++)
+            {
+                for (int j = 0; j < 5; j++)
+                {
+                    string cell = table[i, j] ?? "";
+                    Console.Write(cell.PadRight(18));
+                }
+                Console.WriteLine();
+            }
+
+            // Demonstrate the char increment puzzler
+            Console.WriteLine("\nchar x = 'A'; x++; // Legal");
+            char x = 'A';
+            x++;
+            Console.WriteLine("x after x++: " + x);
+
+            Console.WriteLine("char x = 'A'; x = x + 1; // Error: Cannot implicitly convert type 'int' to 'char'");
+            // char x2 = 'A';
+            // x2 = x2 + 1; // Uncommenting this line will cause a compile error
         }
     }
 }
-
